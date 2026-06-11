@@ -1,0 +1,31 @@
+{
+	"name": "radonc-bottleneck-sim",
+	"private": true,
+	"version": "0.1.0",
+	"description": "Animated throughput and capacity simulator for radiation oncology workflows: build the workflow as a graph on a tldraw canvas, simulate patient flow deterministically, and replay it as animated tokens.",
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc && vite build",
+		"preview": "vite preview",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"lint": "tsc --noEmit"
+	},
+	"dependencies": {
+		"classnames": "^2.5.1",
+		"radix-ui": "^1.4.2",
+		"react": "^19.2.1",
+		"react-dom": "^19.2.1",
+		"tldraw": "^5.1.0"
+	},
+	"devDependencies": {
+		"@types/react": "^19.2.7",
+		"@types/react-dom": "^19.2.3",
+		"@vitejs/plugin-react": "^6.0.1",
+		"typescript": "^5.8.3",
+		"vite": "^8.0.1",
+		"vitest": "^3.2.4"
+	}
+}

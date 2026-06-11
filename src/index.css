@@ -1,0 +1,676 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import url('tldraw/tldraw.css');
+
+:root {
+	color: #14213d;
+	background:
+		radial-gradient(circle at top left, rgba(252, 163, 17, 0.18), transparent 28%),
+		radial-gradient(circle at bottom right, rgba(0, 95, 115, 0.18), transparent 32%),
+		#f6f3ea;
+	font-family: 'IBM Plex Sans', sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+	margin: 0;
+	min-height: 100%;
+}
+
+body {
+	color: #14213d;
+}
+
+button,
+input {
+	font: inherit;
+}
+
+.app-shell {
+	padding: 24px;
+}
+
+.app-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: end;
+	gap: 24px;
+	margin-bottom: 20px;
+}
+
+.app-header h1 {
+	margin: 8px 0 0;
+	max-width: 720px;
+	font-size: clamp(1.8rem, 3vw, 3rem);
+	line-height: 1.02;
+}
+
+.eyebrow {
+	margin: 0;
+	text-transform: uppercase;
+	letter-spacing: 0.16em;
+	font-size: 0.72rem;
+	color: #005f73;
+}
+
+.header-copy {
+	max-width: 360px;
+	margin: 0;
+	color: #4a5568;
+}
+
+.app-grid {
+	display: grid;
+	grid-template-columns: 300px minmax(0, 1fr) 360px;
+	gap: 18px;
+	align-items: start;
+}
+
+.panel-card,
+.canvas-card {
+	background: rgba(255, 255, 255, 0.9);
+	border: 1px solid rgba(20, 33, 61, 0.08);
+	border-radius: 20px;
+	box-shadow: 0 20px 50px rgba(20, 33, 61, 0.08);
+	backdrop-filter: blur(12px);
+}
+
+.control-panel,
+.summary-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.panel-card {
+	padding: 18px;
+}
+
+.panel-card h2,
+.canvas-header h2 {
+	margin: 0 0 14px;
+	font-size: 1.05rem;
+}
+
+.control-panel label {
+	display: grid;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.control-panel span,
+.muted-copy,
+.canvas-header p,
+.detail-list,
+.resource-table,
+.rank-list small {
+	color: #52606d;
+}
+
+.control-panel input {
+	border: 1px solid rgba(20, 33, 61, 0.15);
+	border-radius: 12px;
+	padding: 10px 12px;
+	background: rgba(255, 255, 255, 0.95);
+}
+
+.button-row {
+	display: flex;
+	gap: 10px;
+	margin-top: 8px;
+}
+
+.primary-button,
+.secondary-button {
+	border: 0;
+	border-radius: 999px;
+	padding: 11px 16px;
+	cursor: pointer;
+}
+
+.primary-button {
+	background: #005f73;
+	color: white;
+}
+
+.secondary-button {
+	background: #e9ecef;
+	color: #14213d;
+}
+
+.canvas-panel {
+	min-width: 0;
+}
+
+.canvas-card {
+	overflow: hidden;
+}
+
+.canvas-header {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 18px 20px;
+	border-bottom: 1px solid rgba(20, 33, 61, 0.08);
+}
+
+.canvas-header p {
+	margin: 0;
+	max-width: 420px;
+}
+
+.canvas-stage {
+	height: 720px;
+	position: relative;
+	overflow: hidden;
+}
+
+.playback-layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.playback-toolbar {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 10px 12px;
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.84);
+	backdrop-filter: blur(10px);
+	box-shadow: 0 10px 30px rgba(20, 33, 61, 0.12);
+	pointer-events: auto;
+	z-index: 2;
+}
+
+.playback-readout {
+	display: grid;
+	gap: 2px;
+	font-size: 0.88rem;
+}
+
+.playback-speed {
+	border: 1px solid rgba(20, 33, 61, 0.16);
+	border-radius: 10px;
+	padding: 6px 8px;
+	font: inherit;
+	font-size: 0.88rem;
+	background: white;
+}
+
+.playback-scrubber {
+	position: absolute;
+	top: 76px;
+	left: 16px;
+	right: 16px;
+	width: calc(100% - 32px);
+	accent-color: #0a9396;
+	pointer-events: auto;
+	z-index: 2;
+}
+
+.playback-legend {
+	position: absolute;
+	bottom: 12px;
+	left: 12px;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.84);
+	backdrop-filter: blur(10px);
+	font-size: 0.78rem;
+	pointer-events: auto;
+	z-index: 2;
+}
+
+.playback-legend-item {
+	display: inline-flex;
+	gap: 5px;
+	align-items: center;
+}
+
+.playback-legend-item i {
+	width: 11px;
+	height: 11px;
+	border-radius: 999px;
+}
+
+.patient-token-shape {
+	width: 26px;
+	height: 26px;
+	border-radius: 999px;
+	display: grid;
+	place-items: center;
+	color: white;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 0.62rem;
+	font-weight: 500;
+	box-shadow: 0 6px 14px rgba(20, 33, 61, 0.18);
+	border: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.patient-token-shape_queued {
+	opacity: 0.82;
+}
+
+.patient-token-shape_inService {
+	animation: token-pulse 1.8s ease-in-out infinite;
+}
+
+.patient-token-shape_overdue {
+	box-shadow:
+		0 0 0 3px rgba(174, 32, 18, 0.55),
+		0 6px 14px rgba(20, 33, 61, 0.18);
+}
+
+@keyframes token-pulse {
+	0%,
+	100% {
+		scale: 1;
+	}
+
+	50% {
+		scale: 1.08;
+	}
+}
+
+.metric-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.metric-card {
+	padding: 12px;
+	border-radius: 16px;
+	background: #f7fafc;
+	display: grid;
+	gap: 6px;
+}
+
+.metric-card strong {
+	font-size: 1.35rem;
+}
+
+.detail-list,
+.rank-list {
+	padding-left: 18px;
+	margin: 14px 0 0;
+	display: grid;
+	gap: 8px;
+}
+
+.rank-list li {
+	padding-bottom: 8px;
+	border-bottom: 1px solid rgba(20, 33, 61, 0.08);
+}
+
+.rank-list li:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.rank-list div {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.resource-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.94rem;
+}
+
+.resource-table th,
+.resource-table td {
+	text-align: left;
+	padding: 8px 0;
+	border-bottom: 1px solid rgba(20, 33, 61, 0.08);
+}
+
+@media (max-width: 1280px) {
+	.app-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.canvas-stage {
+		height: 560px;
+	}
+}
+
+/* ===== Workflow node editor ===== */
+
+.NodeShape {
+	pointer-events: all;
+	width: 235px;
+	background: #ffffff;
+	border: 1.5px solid rgba(20, 33, 61, 0.18);
+	border-radius: 14px;
+	box-shadow: 0 8px 22px rgba(20, 33, 61, 0.1);
+	font-family: 'IBM Plex Sans', sans-serif;
+	font-size: 0.8rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.NodeShape-heading {
+	height: 40px;
+	display: flex;
+	align-items: center;
+	padding: 0 14px;
+	border-bottom: 1px solid rgba(20, 33, 61, 0.1);
+	background: rgba(20, 33, 61, 0.04);
+	border-radius: 12px 12px 0 0;
+	font-weight: 600;
+	font-size: 0.84rem;
+}
+
+.NodeShape-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.NodeShape_start .NodeShape-heading {
+	background: rgba(10, 147, 150, 0.14);
+}
+
+.NodeShape_treatment .NodeShape-heading {
+	background: rgba(238, 155, 0, 0.16);
+}
+
+.NodeRow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 12px;
+}
+
+.ConfigNumberRow {
+	height: 30px;
+	justify-content: space-between;
+}
+
+.ConfigNumberRow-label {
+	color: rgba(20, 33, 61, 0.66);
+	font-size: 0.74rem;
+	white-space: nowrap;
+}
+
+.ConfigNumberRow input[type='number'],
+.ConfigNumberRow input[type='text'] {
+	width: 96px;
+	border: 1px solid rgba(20, 33, 61, 0.16);
+	border-radius: 7px;
+	padding: 2px 6px;
+	font-size: 0.76rem;
+	background: white;
+}
+
+.ConfigNumberRow input[type='text'] {
+	width: 120px;
+}
+
+.ComplexityChipsRow {
+	height: 36px;
+	gap: 4px;
+	flex-wrap: nowrap;
+}
+
+.ComplexityChip {
+	border: 1px solid rgba(20, 33, 61, 0.18);
+	background: rgba(20, 33, 61, 0.04);
+	color: rgba(20, 33, 61, 0.45);
+	border-radius: 999px;
+	padding: 2px 7px;
+	font-size: 0.62rem;
+	cursor: pointer;
+}
+
+.ComplexityChip_active {
+	background: rgba(10, 147, 150, 0.16);
+	border-color: rgba(10, 147, 150, 0.5);
+	color: #0a6c6e;
+}
+
+.StartNode-circleArea {
+	display: grid;
+	place-items: center;
+	height: 96px;
+}
+
+.StartNode-circle {
+	width: 76px;
+	height: 76px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 30% 30%, #12b3b6, #0a9396);
+	color: white;
+	display: grid;
+	place-items: center;
+	text-align: center;
+	line-height: 1;
+	box-shadow: 0 8px 18px rgba(10, 147, 150, 0.35);
+}
+
+.StartNode-circle span {
+	font-size: 1.2rem;
+	font-weight: 700;
+}
+
+.StartNode-circle small {
+	font-size: 0.6rem;
+	opacity: 0.85;
+}
+
+/* ===== Ports ===== */
+
+.Port {
+	position: absolute;
+	top: 20px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #ffffff;
+	border: 2.5px solid #14213d;
+	transform: translate(-50%, -50%);
+	pointer-events: all;
+	cursor: crosshair;
+	z-index: 2;
+}
+
+.Port_end {
+	left: 0;
+}
+
+.Port_start {
+	left: 235px;
+}
+
+.Port_eligible {
+	border-color: #0a9396;
+	box-shadow: 0 0 0 4px rgba(10, 147, 150, 0.25);
+}
+
+.Port_hinting {
+	background: #0a9396;
+	border-color: #0a9396;
+	box-shadow: 0 0 0 5px rgba(10, 147, 150, 0.35);
+}
+
+/* ===== Connections ===== */
+
+.ConnectionShape path {
+	stroke: #5e6b85;
+	stroke-width: 2.5px;
+	fill: none;
+}
+
+.ConnectionShape_inactive path {
+	stroke: rgba(94, 107, 133, 0.4);
+	stroke-dasharray: 6 6;
+}
+
+.ConnectionShape-label {
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 11px;
+	fill: #9a3412;
+	stroke: none;
+	paint-order: stroke;
+	stroke-width: 3px;
+}
+
+/* ===== On-canvas component picker ===== */
+
+.OnCanvasComponentPicker {
+	position: absolute;
+	top: 0;
+	left: 0;
+	pointer-events: all;
+	z-index: 400;
+	transform-origin: top left;
+}
+
+.OnCanvasComponentPicker-content {
+	background: white;
+	border-radius: 12px;
+	border: 1px solid rgba(20, 33, 61, 0.14);
+	box-shadow: 0 14px 40px rgba(20, 33, 61, 0.2);
+	padding: 6px;
+	display: grid;
+	gap: 2px;
+}
+
+.OnCanvasComponentPicker-button {
+	justify-content: flex-start;
+	gap: 8px;
+}
+
+/* ===== Connection edit panel ===== */
+
+.ConnectionEditPanel {
+	position: absolute;
+	top: 12px;
+	left: 64px;
+	width: 290px;
+	background: rgba(255, 255, 255, 0.94);
+	backdrop-filter: blur(10px);
+	border-radius: 14px;
+	border: 1px solid rgba(20, 33, 61, 0.12);
+	box-shadow: 0 12px 32px rgba(20, 33, 61, 0.16);
+	padding: 12px 14px;
+	display: grid;
+	gap: 10px;
+	pointer-events: all;
+	z-index: 300;
+	font-size: 0.8rem;
+}
+
+.ConnectionEditPanel-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ConnectionEditPanel-row input[type='range'] {
+	flex: 1;
+	accent-color: #0a9396;
+}
+
+.ConnectionEditPanel-label {
+	font-size: 0.72rem;
+	color: rgba(20, 33, 61, 0.66);
+	width: 64px;
+	flex-shrink: 0;
+}
+
+.ConnectionEditPanel-chips {
+	display: flex;
+	gap: 4px;
+	flex-wrap: wrap;
+}
+
+.ConnectionEditPanel-hint {
+	margin: 0;
+	font-size: 0.68rem;
+	color: rgba(20, 33, 61, 0.55);
+}
+
+.panel-card_warning {
+	border: 1.5px solid rgba(202, 103, 2, 0.5);
+	background: rgba(238, 155, 0, 0.07);
+}
+
+.issue-list {
+	margin: 0;
+	padding-left: 18px;
+	display: grid;
+	gap: 6px;
+	font-size: 0.84rem;
+	color: #9a3412;
+}
+
+/* ===== Playback time controls and token motion ===== */
+
+.playback-unit {
+	display: inline-flex;
+	border: 1px solid rgba(20, 33, 61, 0.16);
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.playback-unit button {
+	border: 0;
+	background: white;
+	padding: 6px 10px;
+	font-size: 0.82rem;
+	cursor: pointer;
+	color: rgba(20, 33, 61, 0.55);
+}
+
+.playback-unit button + button {
+	border-left: 1px solid rgba(20, 33, 61, 0.12);
+}
+
+.playback-unit .playback-unit_active {
+	background: rgba(10, 147, 150, 0.14);
+	color: #0a6c6e;
+	font-weight: 600;
+}
+
+.playback-readout strong {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.patient-token-shape {
+	animation: token-pop 240ms ease-out;
+}
+
+.patient-token-shape_inService {
+	animation:
+		token-pop 240ms ease-out,
+		token-pulse 1.8s 240ms ease-in-out infinite;
+}
+
+@keyframes token-pop {
+	from {
+		scale: 0.2;
+		opacity: 0;
+	}
+
+	to {
+		scale: 1;
+		opacity: 1;
+	}
+}

@@ -1,0 +1,17 @@
+node_modules
+/*/node_modules
+.yarn/
+
+dist/
+
+*.log
+npm-debug.log*
+
+.env
+.env.*
+
+.DS_Store
+.idea/
+.vscode/
+
+.claude/settings.local.json
