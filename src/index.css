@@ -31,7 +31,7 @@ input {
 }
 
 .app-shell {
-	padding: 24px;
+	padding: 14px 18px 18px;
 }
 
 .app-header {
@@ -39,14 +39,14 @@ input {
 	justify-content: space-between;
 	align-items: end;
 	gap: 24px;
-	margin-bottom: 20px;
+	margin-bottom: 12px;
 }
 
 .app-header h1 {
-	margin: 8px 0 0;
+	margin: 4px 0 0;
 	max-width: 720px;
-	font-size: clamp(1.8rem, 3vw, 3rem);
-	line-height: 1.02;
+	font-size: clamp(1.2rem, 1.8vw, 1.7rem);
+	line-height: 1.1;
 }
 
 .eyebrow {
@@ -65,8 +65,8 @@ input {
 
 .app-grid {
 	display: grid;
-	grid-template-columns: 300px minmax(0, 1fr) 360px;
-	gap: 18px;
+	grid-template-columns: 264px minmax(0, 1fr) 320px;
+	gap: 14px;
 	align-items: start;
 }
 
@@ -153,18 +153,26 @@ input {
 .canvas-header {
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
 	gap: 20px;
-	padding: 18px 20px;
+	padding: 10px 18px;
 	border-bottom: 1px solid rgba(20, 33, 61, 0.08);
+}
+
+.canvas-header h2 {
+	margin: 0;
 }
 
 .canvas-header p {
 	margin: 0;
-	max-width: 420px;
+	max-width: 560px;
+	font-size: 0.8rem;
 }
 
 .canvas-stage {
-	height: 720px;
+	/* Fill the viewport below the page header and canvas card chrome. */
+	height: calc(100vh - 188px);
+	min-height: 540px;
 	position: relative;
 	overflow: hidden;
 }
@@ -345,8 +353,15 @@ input {
 	}
 
 	.canvas-stage {
-		height: 560px;
+		height: 72vh;
+		min-height: 480px;
 	}
+}
+
+.load-error {
+	margin: 10px 0 0;
+	font-size: 0.8rem;
+	color: #9a3412;
 }
 
 /* ===== Workflow node editor ===== */

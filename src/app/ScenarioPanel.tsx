@@ -1,14 +1,22 @@
+import { useRef } from 'react'
+
 interface ScenarioPanelProps {
 	simulationLengthDays: number
 	seed: number
 	issues: string[]
+	loadError: string | null
 	onRun: () => void
 	onResetSeed: () => void
 	onSimulationDaysChange: (value: number) => void
 	onSeedChange: (value: number) => void
+	onSaveLayout: () => void
+	onLoadLayout: (file: File) => void
+	onResetWorkflow: () => void
 }
 
 export function ScenarioPanel(props: ScenarioPanelProps) {
+	const fileInputRef = useRef<HTMLInputElement>(null)
+
 	return (
 		<aside className="control-panel">
 			<section className="panel-card">
@@ -40,10 +48,39 @@ export function ScenarioPanel(props: ScenarioPanelProps) {
 						Reset seed
 					</button>
 				</div>
+			</section>
+
+			<section className="panel-card">
+				<h2>Save &amp; share</h2>
+				<div className="button-row">
+					<button className="secondary-button" onClick={props.onSaveLayout}>
+						Save layout
+					</button>
+					<button className="secondary-button" onClick={() => fileInputRef.current?.click()}>
+						Load layout
+					</button>
+				</div>
+				<input
+					ref={fileInputRef}
+					type="file"
+					accept="application/json,.json"
+					style={{ display: 'none' }}
+					onChange={(event) => {
+						const file = event.target.files?.[0]
+						if (file) {
+							props.onLoadLayout(file)
+						}
+						event.target.value = ''
+					}}
+				/>
 				<p className="muted-copy">
-					Arrival rate lives on the Patient Arrivals node. Stage capacity, FTE, service times,
-					and due dates are edited directly on each canvas node.
+					Save downloads the workflow (stages, paths, positions, run settings) as a JSON file
+					you can send to colleagues; Load replaces the canvas with a saved file.
 				</p>
+				<button className="secondary-button" onClick={props.onResetWorkflow}>
+					Reset to default workflow
+				</button>
+				{props.loadError && <p className="load-error">{props.loadError}</p>}
 			</section>
 
 			{props.issues.length > 0 && (

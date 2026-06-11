@@ -63,6 +63,3 @@ The interactive node/port/connection canvas machinery is adapted from the
 [tldraw](https://tldraw.dev) workflow starter template (MIT, © tldraw Inc.).
 This project is a simulation and planning tool only; it is not a medical
 device and must not be connected to clinical systems.
-# Radonc-Workflow-Sim
-# Radonc-Workflow-Sim
-# Radonc-Workflow-Sim

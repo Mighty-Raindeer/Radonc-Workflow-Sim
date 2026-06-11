@@ -9,8 +9,6 @@ function formatPercent(value: number): string {
 }
 
 export function SimulationSummary({ result }: { result: SimulationResult }) {
-	const stageMetrics = Object.values(result.stageMetrics)
-
 	return (
 		<aside className="summary-panel">
 			<section className="panel-card">
@@ -64,27 +62,6 @@ export function SimulationSummary({ result }: { result: SimulationResult }) {
 				</ol>
 			</section>
 
-			<section className="panel-card">
-				<h2>Stage utilization</h2>
-				<table className="resource-table">
-					<thead>
-						<tr>
-							<th>Stage</th>
-							<th>Util</th>
-							<th>Avg wait</th>
-						</tr>
-					</thead>
-					<tbody>
-						{stageMetrics.map((stage) => (
-							<tr key={stage.stageId}>
-								<td>{stage.label}</td>
-								<td>{formatPercent(stage.utilization * 100)}</td>
-								<td>{stage.averageWaitHours.toFixed(1)} h</td>
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</section>
 		</aside>
 	)
 }
