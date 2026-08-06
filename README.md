@@ -1,6 +1,13 @@
-# radonc-bottleneck-sim
+# Radiation Oncology Workflow Simulator
 
-`radonc-bottleneck-sim` is a local React + TypeScript simulator for radiation oncology workflow bottlenecks. The workflow is built and edited directly on a `tldraw` canvas as a directed graph of stages and paths; a deterministic simulation engine routes patients through that graph and replays the run as animated patient tokens.
+Model radiation oncology workflows before changing them in the clinic.
+
+Radonc Workflow Sim lets users build a visual process map, assign staffing and capacity assumptions, configure routing and rework, simulate patient flow, and identify queues, delays, utilization problems, and operational bottlenecks using synthetic data.
+
+> **Demonstration placeholder**  
+> *Insert a short GIF here showing a workflow graph on the canvas, a simulation run with animated patient tokens, and the bottleneck / utilization summary. Do not commit a fabricated image.*
+
+This local React + TypeScript application (`radonc-bottleneck-sim`) builds and edits the workflow directly on a `tldraw` canvas as a directed graph of stages and paths. A deterministic simulation engine routes patients through that graph and replays the run as animated patient tokens.
 
 This is a planning and operations simulation tool only. The defaults in this repo are configurable starting assumptions, not universal clinical truths.
 
@@ -54,6 +61,14 @@ The repo is intended to validate locally with:
 - `npm run lint`
 
 If dependency installation is required, run `npm install` first.
+
+## Clinical-use notice
+
+This software is provided for research, education, and development. It is not a medical device and has not been validated for clinical decision-making.
+
+Users are responsible for independent code review, testing, commissioning, verification of calculations and outputs, and compliance with applicable institutional policies before using any portion of the software in a clinical environment.
+
+No patient information or protected health information is included in this repository. Examples and test data are synthetic or de-identified unless explicitly documented otherwise.
 
 ## License and credits
 
